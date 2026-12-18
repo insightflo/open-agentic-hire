@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hire_an_agent",
+      "front_man": "hire_staffing_desk",
+      "aliases": [
+        "hire_an_agent",
+        "hire_staffing_desk"
+      ],
+      "url": "hire_an_agent"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

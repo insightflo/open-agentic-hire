@@ -1,0 +1,6 @@
+.git
+.mistology
+node_modules
+*.log
+coverage
+.receipts-local.json

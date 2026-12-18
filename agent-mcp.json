@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "hire_an_agent",
+  "front_man": "hire_staffing_desk",
+  "available": false,
+  "reason": "This is a static local MVP; a public MCP facade requires an application host."
+}

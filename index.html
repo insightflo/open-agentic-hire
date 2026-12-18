@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Hire-an-Agent is an agent staffing agency MVP: scope bounded chores, run local work cards, shortlist specialists and keep local-first receipts.">
+    <title>Hire-an-Agent · Agent staffing agency</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">Hire<span>an</span>Agent</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work cards</a>
+        <a href="#roster">Roster</a>
+        <a href="#jobs">Jobs</a>
+        <a href="#receipts">Receipts</a>
+        <a href="#assistant">Assistant</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-heading">
+        <div>
+          <p class="eyebrow">Open Agentic Web MVP · local-first</p>
+          <h1 id="hero-heading">Staff a tiny agent crew for bounded digital chores.</h1>
+          <p class="lede">Pick a work card, turn messy input into a local artifact, shortlist a specialist, and confirm an engagement receipt. The assistant can do the same flow through conforming browser-agent tools.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#work">Start a work card</a>
+            <a class="button ghost" href="#assistant">Ask the assistant</a>
+          </div>
+        </div>
+        <aside class="trust-panel" aria-label="Safety and scope">
+          <h2>What this MVP does not do</h2>
+          <ul>
+            <li>No payment, payroll or binding contract.</li>
+            <li>No secret collection or private-system access.</li>
+            <li>No external peer calls in Phase 1.</li>
+            <li>Receipts stay local unless you explicitly publish a redacted permalink.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="work" aria-labelledby="work-heading">
+        <div class="section-heading">
+          <p class="eyebrow">Three bounded services</p>
+          <h2 id="work-heading">Work cards</h2>
+          <p>Each card creates a draft in browser storage. Nothing is uploaded by the static page itself.</p>
+        </div>
+        <div id="work-cards" class="work-grid"></div>
+      </section>
+
+      <section id="roster" aria-labelledby="roster-heading">
+        <div class="section-heading">
+          <p class="eyebrow">Internal MVP roster</p>
+          <h2 id="roster-heading">Specialists</h2>
+          <p>Static curated roster data lives in the page catalog, so the assistant must ground recommendations in it.</p>
+        </div>
+        <div id="roster-list" class="roster-grid"></div>
+      </section>
+
+      <div class="state-layout">
+        <section id="jobs" class="panel" aria-labelledby="jobs-heading">
+          <div class="section-heading compact">
+            <p class="eyebrow">Browser-local state</p>
+            <h2 id="jobs-heading">Job drafts</h2>
+          </div>
+          <ul id="jobs-list" class="state-list"></ul>
+        </section>
+
+        <section id="receipts" class="panel" aria-labelledby="receipts-heading">
+          <div class="section-heading compact">
+            <p class="eyebrow">Local-first receipts</p>
+            <h2 id="receipts-heading">Engagement receipts</h2>
+          </div>
+          <ul id="receipts-list" class="state-list"></ul>
+        </section>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <div class="section-heading">
+          <p class="eyebrow">Conforming browser runtime</p>
+          <h2 id="assistant-heading">Ask the staffing desk</h2>
+          <p>The assistant can read the catalog, create local drafts, run cards, shortlist specialists and prepare receipts. Hosted Otari is the default router; OpenAI-compatible BYOK is available in settings.</p>
+        </div>
+        <p class="assistant-note">Your chat and page data go to the model provider you choose. Actions that cannot be undone ask before they run. Never paste API keys, passwords or private file contents into chat.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the page still works directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+      <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer>
+      <p>Hire-an-Agent local MVP · Open Agentic Web Challenge 2027 draft · <a href="./agent-manifest.json">agent manifest</a> · <a href="./hire_an_agent.network.json">network JSON</a></p>
+    </footer>
+  </body>
+</html>

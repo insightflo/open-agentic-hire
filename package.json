@@ -1,0 +1,17 @@
+{
+  "name": "open-agentic-hire",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hire-an-Agent: an agentic website MVP for the Open Agentic Web Challenge 2027.",
+  "scripts": {
+    "build": "node tools/scripts/build_network.mjs hire_an_agent.hocon --manifest agent-manifest.json",
+    "check": "node tools/scripts/build_network.mjs hire_an_agent.hocon --manifest agent-manifest.json --check",
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node server/dev-server.mjs --port 8080",
+    "start": "node server/start.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "brand": "Hire-an-Agent Staffing Desk",
+  "networks": [
+    {
+      "name": "hire_an_agent",
+      "front_man": "hire_staffing_desk",
+      "hocon": "./hire_an_agent.network.json",
+      "description": "Scope bounded digital chores, run three local work cards, shortlist internal specialists, and keep local-first engagement receipts.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web-challenge"
+      ],
+      "sample_queries": [
+        "What work cards and specialists do you offer?",
+        "Turn these rough notes into a document brief job.",
+        "Triage this pasted file listing and tell me which files look sensitive.",
+        "Check whether https://example.com is reachable.",
+        "Shortlist the right specialist for my completed job and create a local receipt.",
+        "Can you pay or contractually hire someone for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Phase 1 calls no external peer networks. Curated peers and a self-hosted second-origin fallback are prepared as a later milestone."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "hire_an_agent",
+    "front_man": "hire_staffing_desk",
+    "available": false,
+    "reason": "This is a static local MVP; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2952cc"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "hire_an_agent",
+        "front_man": "hire_staffing_desk",
+        "aliases": [
+          "hire_an_agent",
+          "hire_staffing_desk"
+        ],
+        "url": "hire_an_agent"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false,
+    "hosted_otari": true,
+    "openai_compatible_byok": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_catalog",
+      "create_job_draft",
+      "run_work_card",
+      "shortlist_agent",
+      "confirm_engagement",
+      "get_receipt",
+      "publish_receipt"
+    ]
+  }
+}

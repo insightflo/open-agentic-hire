@@ -1,0 +1,9 @@
+Hire-an-Agent / open-agentic-hire
+
+This local MVP copies the browser runtime in runtime/ and the build helpers in
+ tools/scripts/ from the agentic-web project's agentify-website skill at upstream
+commit 5aa9057. Those files are Apache License 2.0 licensed. The upstream license
+text is preserved in LICENSE and THIRD-PARTY-APACHE-2.0.txt, and runtime/LICENSE.txt.
+
+Do not replace runtime/ with a newer nsdeploy checkout. The copied runtime contains
+agentify-website's deliberate browser-action, linking, consent, and safety edits.
