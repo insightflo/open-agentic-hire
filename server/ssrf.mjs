@@ -137,7 +137,14 @@ function requestOnce(url, pinned) {
     const request = transport.request(url, {
       method: "GET",
       timeout: TIMEOUT_MS,
-      lookup: (_hostname, _options, callback) => callback(null, pinned.address, pinned.family),
+      lookup: (_hostname, options, callback) => {
+        // Node >= 24 passes options.all for happy-eyeballs; both callback shapes pin the same address.
+        if (options && options.all) {
+          callback(null, [{ address: pinned.address, family: pinned.family }]);
+          return;
+        }
+        callback(null, pinned.address, pinned.family);
+      },
       headers: {
         "user-agent": "open-agentic-hire-url-audit/0.1 (+read-only)",
         accept: "text/html,application/json,text/plain;q=0.8,*/*;q=0.5",
